@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blood-drips" aria-hidden="true">
+    <div class="drip"></div>
+    <div class="drip"></div>
+    <div class="drip"></div>
+    <div class="drip"></div>
+    <div class="drip"></div>
+  </div>
+
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Экран входа -->
+  <div id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="skull-icon">☠</div>
+      <h1 class="title">Shadow Chat</h1>
+      <p class="subtitle">Приватная комната для двоих</p>
+      <div class="login-form">
+        <input
+          type="text"
+          id="username-input"
+          placeholder="Введите имя..."
+          maxlength="20"
+          autocomplete="off"
+        />
+        <button id="join-btn" type="button">Войти в комнату</button>
+      </div>
+      <p id="login-error" class="error-msg hidden"></p>
+      <p class="hint">Откройте сайт в двух вкладках или на двух устройствах</p>
+    </div>
+  </div>
+
+  <!-- Экран чата -->
+  <div id="chat-screen" class="screen hidden">
+    <header class="chat-header">
+      <div class="header-left">
+        <span class="header-icon">☠</span>
+        <div>
+          <h2>Shadow Chat</h2>
+          <p class="room-info">Групповая комната · макс. 2 человека</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="online-users" id="online-users"></div>
+      </div>
+    </header>
+
+    <main class="chat-main">
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+      <div id="typing-indicator" class="typing-indicator hidden">
+        <span class="typing-dots"><span></span><span></span><span></span></span>
+        <span id="typing-text"></span>
+      </div>
+    </main>
+
+    <footer class="chat-footer">
+      <form id="message-form" class="message-form">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Напишите сообщение..."
+          maxlength="500"
+          autocomplete="off"
+        />
+        <button type="submit" id="send-btn" aria-label="Отправить">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

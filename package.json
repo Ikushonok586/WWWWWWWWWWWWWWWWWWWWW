@@ -1,0 +1,14 @@
+{
+  "name": "shadow-chat",
+  "version": "1.0.0",
+  "description": "Dark style group chat for 2 users",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
